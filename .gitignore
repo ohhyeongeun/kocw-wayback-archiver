@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.kocw_archiver_state.json
+archived_cids.txt
+missing.txt
+missing.csv

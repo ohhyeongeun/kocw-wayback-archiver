@@ -1,0 +1,29 @@
+name: Check Missing KOCW Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly on Sunday at 03:00 UTC
+    - cron: "0 3 * * 0"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover and diff missing KOCW main-page courses
+        env:
+          PYTHONPATH: src
+        run: python -m kocw_archiver diff -o missing.csv
+
+      - name: Upload missing URLs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: missing-kocw-urls
+          path: missing.csv
