@@ -9,3 +9,5 @@ venv/
 archived_cids.txt
 missing.txt
 missing.csv
+
+rust/target/
